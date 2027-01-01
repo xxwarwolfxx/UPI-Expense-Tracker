@@ -72,6 +72,9 @@ import com.goushik.upiwallet.ui.theme.Violet500
 import com.goushik.upiwallet.ui.theme.WalletShapes
 import com.goushik.upiwallet.ui.theme.White
 import com.goushik.upiwallet.ui.theme.glassSurface
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /**
  * The full transaction history reached from Home's "View all →" — a full-screen child presented over Home
@@ -228,7 +231,7 @@ private fun AllTransactionsContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).clickable(onClick = onBack),
+                Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).semantics { contentDescription = "Back" }.clickable(role = Role.Button, onClick = onBack),
                 contentAlignment = Alignment.Center,
             ) { IconChevronLeft(TextPrimary, size = 20.dp) }
             Spacer(Modifier.width(14.dp))

@@ -87,6 +87,9 @@ import com.goushik.upiwallet.util.typeLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 private sealed interface DetailState {
     data object Loading : DetailState
@@ -173,7 +176,7 @@ private fun BackBar(onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         // Bare chevron — no bordered glass chip (same minimal family as the dead bell).
         Box(
-            Modifier.size(40.dp).clip(WalletShapes.medium).clickable(onClick = onBack),
+            Modifier.size(40.dp).clip(WalletShapes.medium).semantics { contentDescription = "Back" }.clickable(role = Role.Button, onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             IconChevronLeft(TextPrimary, size = 24.dp)

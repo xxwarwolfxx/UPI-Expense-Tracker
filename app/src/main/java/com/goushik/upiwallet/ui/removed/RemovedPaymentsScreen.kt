@@ -60,6 +60,9 @@ import com.goushik.upiwallet.ui.theme.glassSurface
 import com.goushik.upiwallet.util.Money
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Removed payments (v1.1.7, drawn to the owner's approved mockup). Every payment taken out of the totals —
@@ -105,7 +108,7 @@ fun RemovedPaymentsScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
-                    Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).clickable(onClick = onBack),
+                    Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).semantics { contentDescription = "Back" }.clickable(role = Role.Button, onClick = onBack),
                     contentAlignment = Alignment.Center,
                 ) { IconChevronLeft(TextPrimary, size = 20.dp) }
                 Spacer(Modifier.width(14.dp))

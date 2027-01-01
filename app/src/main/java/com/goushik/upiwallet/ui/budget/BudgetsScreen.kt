@@ -60,6 +60,9 @@ import com.goushik.upiwallet.ui.theme.White
 import com.goushik.upiwallet.ui.theme.glassSurface
 import com.goushik.upiwallet.util.Money
 import kotlinx.coroutines.launch
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Budgets (Phase 2) — three optional caps (today / this week / this month), each with a live progress bar
@@ -130,7 +133,7 @@ private fun TopBar(onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).clickable(onClick = onBack),
+            Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).semantics { contentDescription = "Back" }.clickable(role = Role.Button, onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             IconChevronLeft(TextPrimary, size = 20.dp)
