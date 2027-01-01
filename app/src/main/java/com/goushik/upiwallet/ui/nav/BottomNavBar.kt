@@ -43,6 +43,9 @@ import com.goushik.upiwallet.ui.theme.RedDebit
 import com.goushik.upiwallet.ui.theme.TextTertiary
 import com.goushik.upiwallet.ui.theme.White
 import dev.chrisbanes.haze.hazeEffect
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /** Approx content height of the bar (excludes the system nav-bar inset). Screens pad by this so
  *  their scrollable content clears the translucent overlay. */
@@ -163,7 +166,7 @@ private fun AddButton(onAdd: () -> Unit) {
             .shadow(16.dp, RoundedCornerShape(18.dp), spotColor = Magenta500, ambientColor = Magenta500)
             .clip(RoundedCornerShape(18.dp))
             .background(AuroraBrush)
-            .clickable(onClick = onAdd),
+            .semantics { contentDescription = "Add transaction" }.clickable(role = Role.Button, onClick = onAdd),
         contentAlignment = Alignment.Center,
     ) {
         IconPlus(White, size = 26.dp)

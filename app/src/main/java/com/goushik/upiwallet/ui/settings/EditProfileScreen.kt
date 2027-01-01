@@ -50,6 +50,9 @@ import com.goushik.upiwallet.ui.theme.WalletShapes
 import com.goushik.upiwallet.ui.theme.glassSurface
 import com.goushik.upiwallet.util.withPendingUpiId
 import kotlinx.coroutines.launch
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 private sealed interface ProfileState {
     data object Loading : ProfileState
@@ -89,7 +92,7 @@ private fun TopBar(onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).clickable(onClick = onBack),
+            Modifier.size(40.dp).glassSurface(WalletShapes.medium, blur = false).semantics { contentDescription = "Back" }.clickable(role = Role.Button, onClick = onBack),
             contentAlignment = Alignment.Center,
         ) {
             IconChevronLeft(TextPrimary, size = 20.dp)

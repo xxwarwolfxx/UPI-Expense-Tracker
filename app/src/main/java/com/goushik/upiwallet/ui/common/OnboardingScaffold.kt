@@ -33,6 +33,9 @@ import com.goushik.upiwallet.ui.theme.HairlineColor
 import com.goushik.upiwallet.ui.theme.PillShape
 import com.goushik.upiwallet.ui.theme.TextPrimary
 import com.goushik.upiwallet.ui.theme.TextTertiary
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /** Progress bar for the 3-stage setup (Permissions · Balance · You). Aurora = current. */
 @Composable
@@ -60,7 +63,7 @@ fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .clip(RoundedCornerShape(12.dp))
             .background(Color(0x0DFFFFFF))
             .border(1.dp, HairlineColor, RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick),
+            .semantics { contentDescription = "Back" }.clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { IconChevronLeft(TextPrimary) }
 }
